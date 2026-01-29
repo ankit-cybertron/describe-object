@@ -5,9 +5,11 @@
 #include <vector>
 #include <string>
 
+
 int main(int argc, char* argv[]) {
     try {
-        if (argc < 2) {
+        // Check args
+        if(argc < 2) {
             std::cerr << "Usage: describe_object <shape> [parameters...]\n";
             return 1;
         }
@@ -15,20 +17,21 @@ int main(int argc, char* argv[]) {
         std::string shapeName = argv[1];
         std::vector<double> params;
 
-        for (int i = 2; i < argc; ++i) {
-            params.push_back(std::stod(argv[i]));
+        // Parse parameters
+        for(int i = 2; i < argc; ++i) {
+             params.push_back(std::stod(argv[i]));
         }
 
         auto shape = ShapeFactory::create(shapeName, params);
 
         std::cout << shape->description() << "\n";
 
-        for (const auto& prop : shape->properties()) {
-            std::cout << prop << ": "
-                      << shape->compute(prop) << "\n";
+        for (const auto& prop : shape->properties()) 
+        {
+            std::cout << prop << ": " << shape->compute(prop) << "\n";
         }
-    }
-    catch (const std::exception& e) {
+    } 
+    catch(const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
     }
